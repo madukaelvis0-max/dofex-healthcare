@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Opportunities at Dofex Healthcare Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏥</text></svg>">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background-color: #f8fafc;
+        }
+        
+        .heading-font {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .vacancies-hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%);
+        }
+        
+        .benefits-gradient {
+            background: linear-gradient(to right, #eff6ff, #dbeafe);
+        }
+        
+        .process-gradient {
+            background: linear-gradient(to right, #f0f9ff, #e0f2fe);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #3b82f6;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(to right, #10b981, #059669);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+        }
+        
+        .job-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            height: 100%;
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-color: #3b82f6;
+        }
+        
+        .job-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, #3b82f6, #1d4ed8);
+        }
+        
+        .job-card.featured::before {
+            background: linear-gradient(to bottom, #f59e0b, #d97706);
+        }
+        
+        .job-card.urgent::before {
+            background: linear-gradient(to bottom, #ef4444, #dc2626);
+        }
+        
+        .job-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .job-tag.full-time {
+            background-color: #dbeafe;
+            color: #1d4ed8;
+        }
+        
+        .job-tag.part-time {
+            background-color: #f0f9ff;
+            color: #0ea5e9;
+        }
+        
+        .job-tag.relief {
+            background-color: #fef3c7;
+            color: #d97706;
+        }
+        
+        .job-tag.featured {
+            background-color: #fef3c7;
+            color: #d97706;
+        }
+        
+        .job-tag.urgent {
+            background-color: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .benefit-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-color: #3b82f6;
+        }
+        
+        .process-step {
+            position: relative;
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .process-step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(to right, #3b82f6, #1d4ed8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+            z-index: 2;
+        }
+        
+        .process-step:nth-child(1)::before {
+            content: '1';
+        }
+        
+        .process-step:nth-child(2)::before {
+            content: '2';
+        }
+        
+        .process-step:nth-child(3)::before {
+            content: '3';
+        }
+        
+        .process-step:nth-child(4)::before {
+            content: '4';
+        }
+        
+        .process-step::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            width: 100%;
+            height: 2px;
+            background-color: #d1d5db;
+            z-index: 1;
+        }
+        
+        .process-step:last-child::after {
+            display: none;
+        }
+        
+        .icon-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .section-padding {
+            padding: 5rem 0;
+        }
+        
+        .footer-link {
+            transition: all 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: #3b82f6;
+            transform: translateX(5px);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+        
+        .highlight-box {
+            background: linear-gradient(to right, #3b82f6, #1d4ed8);
+            color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .highlight-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 3rem 0;
+            }
+            
+            .hero-height {
+                min-height: 60vh;
+            }
+            
+            .process-step::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-sm z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center mr-3">
+                        <span class="text-white font-bold text-lg">DH</span>
+                    </div>
+                    <div>
+                        <h1 class="heading-font font-bold text-xl text-blue-900">DOFEX HEALTHCARE SERVICES</h1>
+                        <p class="text-xs text-gray-600">Quality Residential Care</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link font-medium text-gray-700 hover:text-blue-700">Home</a>
+                    <a href="about.html" class="nav-link font-medium text-gray-700 hover:text-blue-700">About</a>
+                    <a href="vacancies.html" class="nav-link font-medium text-blue-700">Vacancies</a>
+                    <a href="contact.html" class="nav-link font-medium text-gray-700 hover:text-blue-700">Contact</a>
+                    <a href="contact.html" class="btn-primary">Get In Touch</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobileMenuBtn" class="text-gray-700 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 py-4 border-t">
+                <div class="flex flex-col space-y-4">
+                    <a href="index.html" class="font-medium text-gray-700">Home</a>
+                    <a href="about.html" class="font-medium text-gray-700">About</a>
+                    <a href="vacancies.html" class="font-medium text-blue-700">Vacancies</a>
+                    <a href="contact.html" class="font-medium text-gray-700">Contact</a>
+                    <a href="contact.html" class="btn-primary w-full text-center">Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="vacancies-hero-gradient pt-24 hero-height">
+        <div class="container mx-auto px-4 py-16 md:py-24">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-2/3 mb-12 md:mb-0">
+                    <div>
+                        <span class="inline-block px-4 py-2 bg-white/20 text-white rounded-full text-sm font-medium mb-4 backdrop-blur-sm">Career Opportunities</span>
+                        <h1 class="heading-font text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+                            Join Our <span class="text-blue-100">Compassionate Team</span>
+                        </h1>
+                        <p class="text-xl text-blue-100 mb-8 max-w-3xl">
+                            Dofex Healthcare Services was established to provide high-quality residential care for young people seeking international protection. 
+                            We work with these young people using a clear model of care, where respect is at the core of our operations.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="#current-vacancies" class="btn-primary text-center pulse">
+                                View Current Vacancies <i class="ml-2 fas fa-arrow-down"></i>
+                            </a>
+                            <a href="#benefits" class="bg-white text-blue-700 px-6 py-3 rounded-lg font-semibold text-center hover:bg-blue-50 transition">
+                                Employee Benefits
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/3 flex justify-center">
+                    <div class="relative">
+                        <div class="w-64 h-64 md:w-80 md:h-80 rounded-full bg-white/10 flex items-center justify-center floating">
+                            <div class="w-56 h-56 md:w-72 md:h-72 rounded-full bg-white/15 flex items-center justify-center">
+                                <div class="w-48 h-48 md:w-60 md:h-60 rounded-full bg-white/20 flex items-center justify-center">
+                                    <i class="fas fa-users text-white text-5xl md:text-7xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Wave Divider -->
+        <div class="wave-divider">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+                <path fill="#f8fafc" fill-opacity="1" d="M0,160L48,170.7C96,181,192,203,288,192C384,181,480,139,576,138.7C672,139,768,181,864,186.7C960,192,1056,160,1152,154.7C1248,149,1344,171,1392,181.3L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+    </section>
+    
+    <!-- Current Vacancies Section -->
+    <section id="current-vacancies" class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="heading-font text-3xl md:text-4xl font-bold text-gray-900 mb-4">Current Vacancies</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Explore our current career opportunities. We're looking for dedicated professionals who share our commitment to providing 
+                    high-quality, trauma-informed care for young people seeking international protection.
+                </p>
+            </div>
+            
+            <!-- Job Filters -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="px-4 py-2 bg-blue-100 text-blue-700 rounded-lg font-medium hover:bg-blue-200 transition active-filter" data-filter="all">
+                    All Positions
+                </button>
+                <button class="px-4 py-2 bg-blue-50 text-blue-600 rounded-lg font-medium hover:bg-blue-100 transition" data-filter="full-time">
+                    Full-Time
+                </button>
+                <button class="px-4 py-2 bg-blue-50 text-blue-600 rounded-lg font-medium hover:bg-blue-100 transition" data-filter="part-time">
+                    Part-Time
+                </button>
+                <button class="px-4 py-2 bg-blue-50 text-blue-600 rounded-lg font-medium hover:bg-blue-100 transition" data-filter="relief">
+                    Relief Staff
+                </button>
+                <button class="px-4 py-2 bg-blue-50 text-blue-600 rounded-lg font-medium hover:bg-blue-100 transition" data-filter="urgent">
+                    Urgent Hiring
+                </button>
+            </div>
+            
+            <!-- Job Listings -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <!-- Job 1: Residential Care Worker -->
+                <div class="job-card urgent" data-category="full-time urgent">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="job-tag full-time">Full-Time</span>
+                            <span class="job-tag urgent">Urgent Hiring</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-sm text-gray-500">Posted: 2 days ago</span>
+                        </div>
+                    </div>
+                    
+                    <h3 class="heading-font text-xl font-bold text-gray-900 mb-3">Residential Care Worker</h3>
+                    <p class="text-gray-700 mb-6">
+                        Provide direct care and support to young people seeking international protection in our residential facilities. 
+                        Implement individualized care plans and foster a safe, nurturing environment.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Trauma-Informed Care</span>
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Youth Work</span>
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">24/7 Rota</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-gray-900">€32,000 - €38,000</p>
+                            <p class="text-sm text-gray-600">per annum</p>
+                        </div>
+                        <a href="contact.html" class="btn-secondary">
+                            Apply Now <i class="ml-2 fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Job 2: Social Care Leader -->
+                <div class="job-card" data-category="full-time">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="job-tag full-time">Full-Time</span>
+                            <span class="job-tag featured">Featured</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-sm text-gray-500">Posted: 1 week ago</span>
+                        </div>
+                    </div>
+                    
+                    <h3 class="heading-font text-xl font-bold text-gray-900 mb-3">Social Care Leader</h3>
+                    <p class="text-gray-700 mb-6">
+                        Lead a team of care workers, oversee care planning, and ensure the highest standards of care for young people 
+                        in our residential settings. Provide supervision and support to staff members.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Leadership</span>
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Care Planning</span>
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Team Management</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-gray-900">€42,000 - €48,000</p>
+                            <p class="text-sm text-gray-600">per annum</p>
+                        </div>
+                        <a href="contact.html" class="btn-primary">
+                            Apply Now <i class="ml-2 fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Job 3: Relief Care Staff -->
+                <div class="job-card" data-category="relief">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="job-tag relief">Relief Staff</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-sm text-gray-500">Posted: 3 days ago</span>
+                        </div>
+                    </div>
+                    
+                    <h3 class="heading-font text-xl font-bold text-gray-900 mb-3">Relief Care Staff</h3>
+                    <p class="text-gray-700 mb-6">
+                        Flexible relief positions available across our residential facilities. Provide cover for permanent staff 
+                        and support the care team as needed. Ideal for students or those seeking flexible working hours.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Flexible Hours</span>
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Variable Rota</span>
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Training Provided</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-gray-900">€15 - €18</p>
+                            <p class="text-sm text-gray-600">per hour</p>
+                        </div>
+                        <a href="contact.html" class="btn-primary">
+                            Apply Now <i class="ml-2 fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Job 4: Trauma-Informed Therapist -->
+                <div class="job-card" data-category="part-time">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="job-tag part-time">Part-Time</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-sm text-gray-500">Posted: 2 weeks ago</span>
+                        </div>
+                    </div>
+                    
+                    <h3 class="heading-font text-xl font-bold text-gray-900 mb-3">Trauma-Informed Therapist</h3>
+                    <p class="text-gray-700 mb-6">
+                        Provide therapeutic support to young people who have experienced trauma, displacement, and loss. 
+                        Work within our multidisciplinary team to support emotional wellbeing and resilience.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Therapy</span>
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Trauma Recovery</span>
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Counselling</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-gray-900">€35 - €45</p>
+                            <p class="text-sm text-gray-600">per hour</p>
+                        </div>
+                        <a href="contact.html" class="btn-primary">
+                            Apply Now <i class="ml-2 fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Job 5: Agency Staff -->
+                <div class="job-card featured" data-category="full-time">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="job-tag full-time">Full-Time</span>
+                            <span class="job-tag featured">Agency Staff</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-sm text-gray-500">Posted: 5 days ago</span>
+                        </div>
+                    </div>
+                    
+                    <h3 class="heading-font text-xl font-bold text-gray-900 mb-3">Agency Care Staff (Sourcing)</h3>
+                    <p class="text-gray-700 mb-6">
+                        Join our agency staff pool for flexible assignments across various healthcare settings. 
+                        We source qualified professionals for temporary, project-based, or emergency staffing needs.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Flexible Assignments</span>
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Multiple Locations</span>
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Competitive Rates</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-gray-900">€16 - €22</p>
+                            <p class="text-sm text-gray-600">per hour</p>
+                        </div>
+                        <a href="contact.html" class="btn-secondary">
+                            Apply Now <i class="ml-2 fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Job 6: Support Worker -->
+                <div class="job-card urgent" data-category="full-time urgent">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="job-tag full-time">Full-Time</span>
+                            <span class="job-tag urgent">Urgent Hiring</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-sm text-gray-500">Posted: 1 day ago</span>
+                        </div>
+                    </div>
+                    
+                    <h3 class="heading-font text-xl font-bold text-gray-900 mb-3">Youth Support Worker</h3>
+                    <p class="text-gray-700 mb-6">
+                        Support young people in developing life skills, accessing education, and building community connections. 
+                        Work as part of a team to promote independence and wellbeing.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Youth Development</span>
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Life Skills</span>
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">Community Integration</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-gray-900">€30,000 - €35,000</p>
+                            <p class="text-sm text-gray-600">per annum</p>
+                        </div>
+                        <a href="contact.html" class="btn-secondary">
+                            Apply Now <i class="ml-2 fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- No vacancies message (hidden by default) -->
+            <div id="no-vacancies-message" class="text-center py-12 hidden">
+                <div class="w-24 h-24 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-search text-gray-400 text-3xl"></i>
+                </div>
+                <h3 class="heading-font text-2xl font-bold text-gray-900 mb-4">No Current Vacancies Match Your Filter</h3>
+                <p class="text-gray-600 max-w-md mx-auto mb-8">
+                    There are currently no vacancies matching your selected filter. Please try a different filter or check back soon for new opportunities.
+                </p>
+                <button id="reset-filters" class="btn-primary">
+                    Reset Filters
+                </button>
+            </div>
+            
+            <!-- General Application -->
+            <div class="highlight-box text-center">
+                <h3 class="heading-font text-2xl font-bold text-white mb-4">Don't See Your Perfect Role?</h3>
+                <p class="text-blue-100 mb-6 max-w-2xl mx-auto">
+                    We're always interested in hearing from passionate professionals who share our values. 
+                    Send us your CV and we'll keep it on file for future opportunities that match your skills and experience.
+                </p>
+                <a href="contact.html" class="bg-white text-blue-700 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition inline-block">
+                    Submit General Application <i class="ml-2 fas fa-paper-plane"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Benefits Section -->
+    <section id="benefits" class="section-padding benefits-gradient">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="heading-font text-3xl md:text-4xl font-bold text-gray-900 mb-4">Why Work With Us</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    At Dofex Healthcare Services, we value our team members and offer competitive benefits to support your professional 
+                    and personal wellbeing.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="benefit-card">
+                    <div class="icon-circle bg-blue-100 text-blue-600">
+                        <i class="fas fa-money-bill-wave text-2xl"></i>
+                    </div>
+                    <h4 class="heading-font text-xl font-bold text-gray-900 mb-3">Competitive Pay</h4>
+                    <p class="text-gray-700">
+                        We pay weekend and public holiday pay with fair, competitive compensation packages for all roles.
+                    </p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="icon-circle bg-green-100 text-green-600">
+                        <i class="fas fa-hand-holding-heart text-2xl"></i>
+                    </div>
+                    <h4 class="heading-font text-xl font-bold text-gray-900 mb-3">Employee Support</h4>
+                    <p class="text-gray-700">
+                        Comprehensive Employee Assistance Programme (EAP) offering confidential counselling and support services.
+                    </p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="icon-circle bg-purple-100 text-purple-600">
+                        <i class="fas fa-graduation-cap text-2xl"></i>
+                    </div>
+                    <h4 class="heading-font text-xl font-bold text-gray-900 mb-3">Professional Development</h4>
+                    <p class="text-gray-700">
+                        Ongoing training, workshops, and opportunities for career advancement and specialization.
+                    </p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="icon-circle bg-amber-100 text-amber-600">
+                        <i class="fas fa-heartbeat text-2xl"></i>
+                    </div>
+                    <h4 class="heading-font text-xl font-bold text-gray-900 mb-3">Health & Wellness</h4>
+                    <p class="text-gray-700">
+                        Health insurance options, wellness programs, and a supportive work environment focused on staff wellbeing.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Additional Benefits -->
+            <div class="mt-16 bg-white rounded-2xl shadow-lg p-8 md:p-12">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="heading-font text-2xl font-bold text-gray-900 mb-6">Additional Benefits</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <div>
+                                    <p class="font-medium text-gray-900">Flexible Working Options</p>
+                                    <p class="text-gray-700 text-sm">Various shift patterns and flexible arrangements available</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <div>
+                                    <p class="font-medium text-gray-900">Pension Scheme</p>
+                                    <p class="text-gray-700 text-sm">Company pension scheme with employer contributions</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                <div>
+                                    <p class="font-medium text-gray-900">Paid Training</p>
+                                    <p class="text-gray-700 text-sm">All mandatory and specialized training fully paid</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="heading-font text-2xl font-bold text-gray-900 mb-6">Our Work Culture</h3>
+                        <p class="text-gray-700 mb-6">
+                            At Dofex Healthcare Services, we foster a collaborative, supportive environment where every team member's 
+                            contribution is valued. We believe that by supporting our staff, we can provide the best possible 
+                            care to the young people we serve.
+                        </p>
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <p class="text-blue-800 font-medium">
+                                <i class="fas fa-quote-left text-blue-400 mr-2"></i>
+                                We work with respect at the core of our operations, both for our young people and our team members.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Application Process -->
+    <section class="section-padding process-gradient">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="heading-font text-3xl md:text-4xl font-bold text-gray-900 mb-4">How to Apply</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    To apply for any of our vacancies, please contact our HR department directly using the contact information below.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-8 mb-16">
+                <div class="process-step">
+                    <div class="mt-16">
+                        <h4 class="heading-font text-xl font-bold text-gray-900 mb-3">1. Review Vacancies</h4>
+                        <p class="text-gray-700">
+                            Browse our current job openings and find a position that matches your skills and interests.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="mt-16">
+                        <h4 class="heading-font text-xl font-bold text-gray-900 mb-3">2. Prepare Documents</h4>
+                        <p class="text-gray-700">
+                            Update your CV and prepare a cover letter explaining why you're interested in joining our team.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="mt-16">
+                        <h4 class="heading-font text-xl font-bold text-gray-900 mb-3">3. Contact HR</h4>
+                        <p class="text-gray-700">
+                            Email your application to our HR department or call to discuss current opportunities.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="mt-16">
+                        <h4 class="heading-font text-xl font-bold text-gray-900 mb-3">4. Interview Process</h4>
+                        <p class="text-gray-700">
+                            Selected candidates will be invited for interviews with our management team.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Information for Applications -->
+            <div class="max-w-3xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-lg p-8 md:p-12">
+                    <h3 class="heading-font text-2xl font-bold text-gray-900 mb-6 text-center">Submit Your Application</h3>
+                    <p class="text-gray-600 mb-8 text-center">
+                        To apply for any of our vacancies or to submit a general application, please contact our HR department using the information below.
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-blue-50 rounded-xl p-6">
+                            <h4 class="heading-font text-xl font-bold text-gray-900 mb-4">Contact Information</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <i class="fas fa-envelope text-blue-600 mt-1 mr-3"></i>
+                                    <div>
+                                        <p class="font-medium text-gray-900">Email Address</p>
+                                        <p class="text-gray-700">hr@dofexhs.ie</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i class="fas fa-phone text-blue-600 mt-1 mr-3"></i>
+                                    <div>
+                                        <p class="font-medium text-gray-900">Phone Numbers</p>
+                                        <p class="text-gray-700">089 946 1801</p>
+                                        <p class="text-gray-700">059 914 1684</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i class="fas fa-clock text-blue-600 mt-1 mr-3"></i>
+                                    <div>
+                                        <p class="font-medium text-gray-900">Office Hours</p>
+                                        <p class="text-gray-700">Monday - Friday: 9:00 AM - 5:00 PM</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-green-50 rounded-xl p-6">
+                            <h4 class="heading-font text-xl font-bold text-gray-900 mb-4">What to Include</h4>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-600 mt-1 mr-3"></i>
+                                    <span class="text-gray-700">Updated CV/Resume</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-600 mt-1 mr-3"></i>
+                                    <span class="text-gray-700">Cover Letter</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-600 mt-1 mr-3"></i>
+                                    <span class="text-gray-700">Relevant Certifications</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-600 mt-1 mr-3"></i>
+                                    <span class="text-gray-700">Position of Interest</span>
+                                </li>
+                            </ul>
+                            <div class="mt-6 text-center">
+                                <a href="contact.html" class="btn-primary inline-block">
+                                    <i class="fas fa-envelope mr-2"></i> Contact HR Department
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-12 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center mr-3">
+                            <span class="text-white font-bold">DH</span>
+                        </div>
+                        <div>
+                            <h3 class="heading-font font-bold text-xl">DOFEX HEALTHCARE SERVICES</h3>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6">
+                        Providing quality residential care for young people seeking international protection since 2022.
+                    </p>
+                    <!-- Social media icons removed as requested -->
+                </div>
+                
+                <div>
+                    <h4 class="heading-font font-bold text-lg mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="footer-link text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="about.html" class="footer-link text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="vacancies.html" class="footer-link text-gray-400 hover:text-white">Vacancies</a></li>
+                        <li><a href="contact.html" class="footer-link text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="heading-font font-bold text-lg mb-6">Career Resources</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#benefits" class="footer-link text-gray-400 hover:text-white">Employee Benefits</a></li>
+                        <li><a href="#current-vacancies" class="footer-link text-gray-400 hover:text-white">Current Vacancies</a></li>
+                        <li><a href="about.html#culture" class="footer-link text-gray-400 hover:text-white">Our Culture</a></li>
+                        <li><a href="contact.html" class="footer-link text-gray-400 hover:text-white">HR Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="heading-font font-bold text-lg mb-6">Contact HR</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mr-3 mt-1 text-blue-400"></i>
+                            <span class="text-gray-400">hr@dofexhs.ie</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mr-3 mt-1 text-blue-400"></i>
+                            <span class="text-gray-400">089 946 1801</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mr-3 mt-1 text-blue-400"></i>
+                            <span class="text-gray-400">059 914 1684</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-clock mr-3 mt-1 text-blue-400"></i>
+                            <span class="text-gray-400">Mon-Fri: 9am-5pm</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-800 text-center text-gray-400">
+                <p>&copy; 2023 Dofex Healthcare Services Ltd. All rights reserved. | Providing care for children seeking international protection</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 bg-blue-600 text-white rounded-full shadow-lg flex items-center justify-center hover:bg-blue-700 transition hidden">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+    
+    <script>
+        // GSAP Animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize GSAP
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // Hero section animations
+            const heroTl = gsap.timeline();
+            heroTl.from('.vacancies-hero-gradient h1', { opacity: 0, y: 30, duration: 1 })
+                 .from('.vacancies-hero-gradient p', { opacity: 0, y: 20, duration: 0.8 }, '-=0.5')
+                 .from('.vacancies-hero-gradient .btn-primary', { opacity: 0, y: 20, duration: 0.8 }, '-=0.3')
+                 .from('.floating', { opacity: 0, scale: 0.8, duration: 1 }, '-=0.5');
+            
+            // Animate job cards on scroll
+            gsap.utils.toArray('.job-card').forEach((card, i) => {
+                gsap.from(card, {
+                    opacity: 0,
+                    y: 30,
+                    duration: 0.8,
+                    delay: i * 0.1,
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 85%',
+                        toggleActions: 'play none none none'
+                    }
+                });
+            });
+            
+            // Animate benefit cards
+            gsap.utils.toArray('.benefit-card').forEach((card, i) => {
+                gsap.from(card, {
+                    opacity: 0,
+                    y: 20,
+                    duration: 0.8,
+                    delay: i * 0.1,
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 90%',
+                        toggleActions: 'play none none none'
+                    }
+                });
+            });
+            
+            // Animate process steps
+            gsap.utils.toArray('.process-step').forEach((step, i) => {
+                gsap.from(step, {
+                    opacity: 0,
+                    y: 20,
+                    duration: 0.8,
+                    delay: i * 0.2,
+                    scrollTrigger: {
+                        trigger: step,
+                        start: 'top 90%',
+                        toggleActions: 'play none none none'
+                    }
+                });
+            });
+            
+            // Navbar animation on scroll
+            const nav = document.querySelector('nav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    nav.classList.add('shadow-lg');
+                    nav.classList.remove('shadow-sm');
+                } else {
+                    nav.classList.remove('shadow-lg');
+                    nav.classList.add('shadow-sm');
+                }
+            });
+            
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    if (mobileMenu.classList.contains('hidden')) {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    } else {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    }
+                });
+            }
+            
+            // Back to top button
+            const backToTopBtn = document.getElementById('backToTop');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTopBtn.classList.remove('hidden');
+                    gsap.to(backToTopBtn, { opacity: 1, duration: 0.3 });
+                } else {
+                    gsap.to(backToTopBtn, { 
+                        opacity: 0, 
+                        duration: 0.3, 
+                        onComplete: () => backToTopBtn.classList.add('hidden') 
+                    });
+                }
+            });
+            
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Job filtering functionality
+            const filterButtons = document.querySelectorAll('[data-filter]');
+            const jobCards = document.querySelectorAll('.job-card');
+            const noVacanciesMessage = document.getElementById('no-vacancies-message');
+            const resetFiltersBtn = document.getElementById('reset-filters');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Update active button
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('active-filter', 'bg-blue-600', 'text-white');
+                        btn.classList.add('bg-blue-50', 'text-blue-600');
+                    });
+                    
+                    button.classList.add('active-filter', 'bg-blue-600', 'text-white');
+                    button.classList.remove('bg-blue-50', 'text-blue-600');
+                    
+                    const filterValue = button.getAttribute('data-filter');
+                    
+                    // Filter job cards
+                    let visibleCount = 0;
+                    jobCards.forEach(card => {
+                        const categories = card.getAttribute('data-category').split(' ');
+                        
+                        if (filterValue === 'all' || categories.includes(filterValue)) {
+                            card.style.display = 'block';
+                            gsap.to(card, { opacity: 1, y: 0, duration: 0.5 });
+                            visibleCount++;
+                        } else {
+                            gsap.to(card, { 
+                                opacity: 0, 
+                                y: 20, 
+                                duration: 0.3,
+                                onComplete: () => {
+                                    card.style.display = 'none';
+                                }
+                            });
+                        }
+                    });
+                    
+                    // Show/hide no vacancies message
+                    if (visibleCount === 0) {
+                        noVacanciesMessage.classList.remove('hidden');
+                        gsap.from(noVacanciesMessage, { opacity: 0, y: 20, duration: 0.5 });
+                    } else {
+                        noVacanciesMessage.classList.add('hidden');
+                    }
+                });
+            });
+            
+            // Reset filters functionality
+            if (resetFiltersBtn) {
+                resetFiltersBtn.addEventListener('click', () => {
+                    filterButtons.forEach(btn => {
+                        if (btn.getAttribute('data-filter') === 'all') {
+                            btn.classList.add('active-filter', 'bg-blue-600', 'text-white');
+                            btn.classList.remove('bg-blue-50', 'text-blue-600');
+                        } else {
+                            btn.classList.remove('active-filter', 'bg-blue-600', 'text-white');
+                            btn.classList.add('bg-blue-50', 'text-blue-600');
+                        }
+                    });
+                    
+                    // Show all job cards
+                    jobCards.forEach(card => {
+                        card.style.display = 'block';
+                        gsap.to(card, { opacity: 1, y: 0, duration: 0.5 });
+                    });
+                    
+                    noVacanciesMessage.classList.add('hidden');
+                });
+            }
+            
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') === '#') return;
+                    
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        if (!mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                            const icon = mobileMenuBtn.querySelector('i');
+                            icon.classList.remove('fa-times');
+                            icon.classList.add('fa-bars');
+                        }
+                    }
+                });
+            });
+            
+            // Hover animations for cards
+            const cards = document.querySelectorAll('.job-card, .benefit-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    gsap.to(card, { y: -5, duration: 0.3 });
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    gsap.to(card, { y: 0, duration: 0.3 });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

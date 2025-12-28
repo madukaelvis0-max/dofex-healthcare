@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dofex Healthcare Services - Quality Residential Care</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏥</text></svg>">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background-color: #f8fafc;
+        }
+        
+        .heading-font {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .hero-section {
+            background-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2032&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                background-attachment: scroll;
+            }
+        }
+        
+        .care-gradient {
+            background: linear-gradient(to right, #dbeafe, #eff6ff);
+        }
+        
+        .mission-gradient {
+            background: linear-gradient(to right, #f0f9ff, #e0f2fe);
+        }
+        
+        .highlight-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .highlight-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.15);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #3b82f6;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-outline {
+            border: 2px solid #3b82f6;
+            color: #3b82f6;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline:hover {
+            background-color: #3b82f6;
+            color: white;
+        }
+        
+        .page-link {
+            display: block;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            height: 100%;
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .page-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-color: #3b82f6;
+        }
+        
+        .icon-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        
+        .text-primary {
+            color: #1d4ed8;
+        }
+        
+        .bg-primary {
+            background-color: #1d4ed8;
+        }
+        
+        .section-padding {
+            padding: 5rem 0;
+        }
+        
+        .footer-link {
+            transition: all 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: #3b82f6;
+            transform: translateX(5px);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #3b82f6;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 22px;
+            width: 2px;
+            height: calc(100% + 10px);
+            background-color: #d1d5db;
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 4rem;
+            color: #dbeafe;
+            font-family: serif;
+            line-height: 1;
+        }
+        
+        .image-hover-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            height: 100%;
+            min-height: 300px;
+            transition: all 0.5s ease;
+        }
+        
+        .image-hover-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .image-hover-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .image-hover-card .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 2rem 1.5rem 1.5rem;
+            transform: translateY(10px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .image-hover-card:hover .overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .info-bubble {
+            position: absolute;
+            background: white;
+            padding: 1rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            transition: all 0.3s ease;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        
+        .info-bubble:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Hero Overlapping Images */
+        .hero-image-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+        }
+        
+        .hero-overlap-img {
+            position: absolute;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+        }
+        
+        .hero-overlap-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .hero-img-1 {
+            width: 250px;
+            height: 180px;
+            top: 0;
+            left: 0;
+            z-index: 30;
+        }
+        
+        .hero-img-2 {
+            width: 220px;
+            height: 160px;
+            top: 120px;
+            left: 160px;
+            z-index: 20;
+        }
+        
+        .hero-img-3 {
+            width: 200px;
+            height: 150px;
+            top: 220px;
+            left: 50px;
+            z-index: 20;
+        }
+        
+        .hero-overlap-img:hover {
+            transform: translateY(-10px) scale(1.05);
+            z-index: 50;
+            
+        }
+        
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 3rem 0;
+            }
+            
+            .hero-height {
+                min-height: 80vh;
+            }
+            
+            .hero-image-container {
+                height: 300px;
+                margin-top: 2rem;
+            }
+            
+            .hero-img-1 {
+                width: 180px;
+                height: 140px;
+            }
+            
+            .hero-img-2 {
+                width: 160px;
+                height: 120px;
+                left: 120px;
+                top: 100px;
+            }
+            
+            .hero-img-3 {
+                width: 140px;
+                height: 110px;
+                left: 40px;
+                top: 170px;
+            }
+        }
+        /* Make overlay always visible on mobile and tablet */
+@media (max-width: 768px) {
+    .image-hover-card .overlay {
+        transform: translateY(0) !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.7));
+    }
+    
+    /* Optional: Make sure the cards are not hover-transformable on mobile */
+    .image-hover-card:hover img {
+        transform: none;
+    }
+    
+    /* Optional: Also adjust padding for better mobile display */
+    .image-hover-card .overlay {
+        padding: 1.5rem 1rem 1rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-sm z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center mr-3">
+                        <span class="text-white font-bold text-lg">DH</span>
+                    </div>
+                    <div>
+                        <h1 class="heading-font font-bold text-xl text-blue-900">DOFEX HEALTHCARE SERVICES</h1>
+                        <p class="text-xs text-gray-600">Quality Residential Care</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link font-medium text-blue-700">Home</a>
+                    <a href="about.html" class="nav-link font-medium text-gray-700 hover:text-blue-700">About</a>
+                    <a href="vacancies.html" class="nav-link font-medium text-gray-700 hover:text-blue-700">Vacancies</a>
+                    <a href="contact.html" class="nav-link font-medium text-gray-700 hover:text-blue-700">Contact</a>
+                    <a href="contact.html" class="btn-primary">Get In Touch</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobileMenuBtn" class="text-gray-700 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 py-4 border-t">
+                <div class="flex flex-col space-y-4">
+                    <a href="index.html" class="font-medium text-blue-700">Home</a>
+                    <a href="about.html" class="font-medium text-gray-700">About</a>
+                    <a href="vacancies.html" class="font-medium text-gray-700">Vacancies</a>
+                    <a href="contact.html" class="font-medium text-gray-700">Contact</a>
+                    <a href="contact.html" class="btn-primary w-full text-center">Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero-section pt-24 lg:pt-2 hero-height">
+        <div class="container mx-auto px-4 py-16 md:py-24 ">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <div class="bg-blue-900 p-3  lg:w-1/2 lg:text-center rounded-lg shadow-lg ml-40">
+                        <h1 class="heading-font text-2xl md:text-2xl lg:text-2xl font-bold text-white mb-6 leading-tight">
+                            A Safer Future Starts<br><span class="text-blue-300 text-shadow-lg">Here In Ireland</span>
+                        </h1>
+                        </div>
+                    </div>
+                </div>
+
+                 
+
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative hero-image-container">
+                        
+                        <!-- Info Bubbles with Text -->
+                        
+                        
+                        <div class="info-bubble -top-4 -right-4">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center mr-3">
+                                    <i class="fas fa-home text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-gray-800">Safe Environment</p>
+                                    <p class="text-sm text-gray-600">People-centred residential care</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Wave Divider -->
+        <div class="wave-divider">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+                <path fill="#f8fafc" fill-opacity="1" d="M0,160L48,170.7C96,181,192,203,288,192C384,181,480,139,576,138.7C672,139,768,181,864,186.7C960,192,1056,160,1152,154.7C1248,149,1344,171,1392,181.3L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+    </section>
+    
+    <!-- Overview Section -->
+    <section class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="heading-font text-3xl md:text-4xl font-bold text-gray-900 mb-4">Comprehensive Care Services</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Dofex Healthcare Services provides high-quality residential care services for young people seeking international protection, 
+                    with a clearly identified model of care where reflective practice is at the core of all engagements.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <!-- About Page Preview -->
+                <div class="page-link">
+                    <div class="icon-circle bg-blue-100 text-blue-600 mx-auto">
+                        <i class="fas fa-heartbeat text-2xl"></i>
+                    </div>
+                    <h3 class="heading-font text-xl font-bold text-gray-900 mb-3 text-center">About Us</h3>
+                    <p class="text-gray-600 mb-6 text-center">
+                        Learn about our mission, values, and holistic approach to trauma-informed care for vulnerable young people.
+                    </p>
+                    <div class="flex justify-center">
+                        <a href="about.html" class="text-blue-600 font-medium flex items-center">
+                            Explore Our Mission <i class="ml-2 fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Vacancies Page Preview -->
+                <div class="page-link">
+                    <div class="icon-circle bg-green-100 text-green-600 mx-auto">
+                        <i class="fas fa-briefcase text-2xl"></i>
+                    </div>
+                    <h3 class="heading-font text-xl font-bold text-gray-900 mb-3 text-center">Career Opportunities</h3>
+                    <p class="text-gray-600 mb-6 text-center">
+                        Join our compassionate team. We offer competitive benefits and professional development opportunities.
+                    </p>
+                    <div class="flex justify-center">
+                        <a href="vacancies.html" class="text-blue-600 font-medium flex items-center">
+                            View Vacancies <i class="ml-2 fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Contact Page Preview -->
+                <div class="page-link">
+                    <div class="icon-circle bg-purple-100 text-purple-600 mx-auto">
+                        <i class="fas fa-envelope text-2xl"></i>
+                    </div>
+                    <h3 class="heading-font text-xl font-bold text-gray-900 mb-3 text-center">Contact Us</h3>
+                    <p class="text-gray-600 mb-6 text-center">
+                        Get in touch to learn more about our services or career opportunities. We're here to help.
+                    </p>
+                    <div class="flex justify-center">
+                        <a href="contact.html" class="text-blue-600 font-medium flex items-center">
+                            Get In Touch <i class="ml-2 fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Services Preview -->
+                <div class="page-link">
+                    <div class="icon-circle bg-amber-100 text-amber-600 mx-auto">
+                        <i class="fas fa-hands-helping text-2xl"></i>
+                    </div>
+                    <h3 class="heading-font text-xl font-bold text-gray-900 mb-3 text-center">Our Services</h3>
+                    <p class="text-gray-600 mb-6 text-center">
+                        Quality residential care with a focus on safety, trust, and emotional resilience for vulnerable youth.
+                    </p>
+                    <div class="flex justify-center">
+                        <a href="about.html#services" class="text-blue-600 font-medium flex items-center">
+                            Our Services <i class="ml-2 fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stats Section with Images -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-20">
+                <div class="stat-card text-center">
+                    <div class="text-3xl font-bold text-blue-600 mb-2">100%</div>
+                    <p class="text-gray-700 font-medium">Youth-Centred Approach</p>
+                </div>
+                <div class="stat-card text-center">
+                    <div class="text-3xl font-bold text-blue-600 mb-2">24/7</div>
+                    <p class="text-gray-700 font-medium">Care & Support</p>
+                </div>
+                <div class="stat-card text-center">
+                    <div class="text-3xl font-bold text-blue-600 mb-2">50+</div>
+                    <p class="text-gray-700 font-medium">Trained Professionals</p>
+                </div>
+                <div class="stat-card text-center">
+                    <div class="text-3xl font-bold text-blue-600 mb-2">2022</div>
+                    <p class="text-gray-700 font-medium">Established</p>
+                </div>
+            </div>
+            
+            <!-- Image Gallery Section -->
+            <div class="mb-20">
+                <h3 class="heading-font text-2xl font-bold text-gray-900 mb-8 text-center">Our Care Environment</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="image-hover-card">
+                        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80" alt="Comfortable living space" class="rounded-xl">
+                        <div class="overlay">
+                            <h4 class="font-bold">Comfortable Living Spaces</h4>
+                            <p class="text-sm">Homely environments that feel safe and welcoming</p>
+                        </div>
+                    </div>
+                    <div class="image-hover-card">
+                        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2053&q=80" alt="Supportive community activities" class="rounded-xl">
+                        <div class="overlay">
+                            <h4 class="font-bold">Community Activities</h4>
+                            <p class="text-sm">Building connections and developing life skills</p>
+                        </div>
+                    </div>
+                    <div class="image-hover-card">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80" alt="Educational support" class="rounded-xl">
+                        <div class="overlay">
+                            <h4 class="font-bold">Educational Support</h4>
+                            <p class="text-sm">Helping young people access education and build futures</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Quality Care Section -->
+    <section class="section-padding care-gradient">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-12 lg:mb-0">
+                    <div>
+                        <h2 class="heading-font text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+                            Quality Residential Care for Vulnerable Young People
+                        </h2>
+                        <p class="text-lg text-gray-700 mb-8">
+                            Dofex Healthcare Services was established in 2022. We provide high-quality residential care services for young people seeking international protection.
+                            We are committed to working with young people and support networks through a clearly identified model of care, where reflective practice is at the core of all engagements.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900 mb-1">Youth-Centred Planning</h4>
+                                    <p class="text-gray-700">All planning revolves around the young person's needs and aspirations.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900 mb-1">Inclusive Activities</h4>
+                                    <p class="text-gray-700">All activities are designed with the young person's interests and development in mind.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900 mb-1">Collaborative Decision-Making</h4>
+                                    <p class="text-gray-700">All decision-making involves the young person's input and perspective.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2 lg:pl-12">
+                    <div class="bg-white rounded-2xl shadow-xl p-8">
+                        <div class="text-center mb-8">
+                            <div class="w-20 h-20 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-shield-alt text-blue-600 text-3xl"></i>
+                            </div>
+                            <h3 class="heading-font text-2xl font-bold text-gray-900 mb-2">Our Commitment</h3>
+                            <p class="text-gray-600">We promote the values of child and youth care engagement in a safe environment</p>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div class="timeline-item">
+                                <h4 class="font-bold text-gray-900 mb-1">Safety First</h4>
+                                <p class="text-gray-700">Creating a secure, nurturing environment where young people feel protected and valued.</p>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <h4 class="font-bold text-gray-900 mb-1">Emotional Support</h4>
+                                <p class="text-gray-700">Providing consistent emotional support and building resilience through trusted relationships.</p>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <h4 class="font-bold text-gray-900 mb-1">Cultural Sensitivity</h4>
+                                <p class="text-gray-700">Respecting and celebrating cultural diversity with multilingual communication support.</p>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <h4 class="font-bold text-gray-900 mb-1">Collaborative Approach</h4>
+                                <p class="text-gray-700">Working with CAMHS, legal guardians, social workers, and immigration support services.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Image Section - Daily Life -->
+    <section class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="heading-font text-3xl md:text-4xl font-bold text-gray-900 mb-4">Daily Life at Dofex Healthcare Services</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    We create environments where young people aged 16-18 can thrive, learn, and build meaningful connections while adjusting to life in Ireland.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="image-hover-card">
+                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Learning and education support" class="rounded-xl">
+                    <div class="overlay">
+                        <h4 class="font-bold">Learning & Education</h4>
+                        <p class="text-sm">Academic support and skill development</p>
+                    </div>
+                </div>
+                
+                <div class="image-hover-card">
+                    <img src="https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2067&q=80" alt="Recreational activities" class="rounded-xl">
+                    <div class="overlay">
+                        <h4 class="font-bold">Recreation & Activities</h4>
+                        <p class="text-sm">Sports, arts, and social engagement</p>
+                    </div>
+                </div>
+                
+                <div class="image-hover-card">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Therapeutic support" class="rounded-xl">
+                    <div class="overlay">
+                        <h4 class="font-bold">Therapeutic Support</h4>
+                        <p class="text-sm">Trauma-informed counseling and care</p>
+                    </div>
+                </div>
+                
+                <div class="image-hover-card">
+                    <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="Community integration" class="rounded-xl">
+                    <div class="overlay">
+                        <h4 class="font-bold">Community Integration</h4>
+                        <p class="text-sm">Building connections in Irish society</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Mission Section -->
+    <section class="section-padding mission-gradient">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="heading-font text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Mission & Culture</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Dofex Healthcare Services Ltd aims to support young people displaced from their country of origin and separated from their families and friends, coming to Ireland for long-term placement.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-16">
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-6">
+                        <i class="fas fa-bullseye text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="heading-font text-2xl font-bold text-gray-900 mb-4">Our Mission</h3>
+                    <p class="text-gray-700 mb-6">
+                        To help young people seeking international protection settle and live meaningful lives in Ireland through comprehensive, trauma-informed residential care.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span>Support displaced young people separated from families</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span>Provide long-term placement with stability and care</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span>Help build meaningful lives in Ireland</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mb-6">
+                        <i class="fas fa-users text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="heading-font text-2xl font-bold text-gray-900 mb-4">Our Culture</h3>
+                    <p class="text-gray-700 mb-6">
+                        We achieve our mission by delivering high-quality, child-centred service through our competent workforce, always putting the person at the centre.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <div class="text-blue-600 text-2xl font-bold mb-1">1</div>
+                            <p class="font-medium text-gray-800">All Decision-Making</p>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <div class="text-blue-600 text-2xl font-bold mb-1">2</div>
+                            <p class="font-medium text-gray-800">All Interventions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Why Choose Us -->
+            <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+                <div class="text-center mb-10">
+                    <h3 class="heading-font text-3xl font-bold text-gray-900 mb-4">Why Choose Dofex Healthcare Services</h3>
+                    <p class="text-gray-600 max-w-2xl mx-auto">We are committed to excellence in care and supporting our dedicated team members</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 rounded-full bg-amber-100 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-money-bill-wave text-amber-600 text-2xl"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-900 text-lg mb-2">Competitive Compensation</h4>
+                        <p class="text-gray-700">We pay weekend and public holiday pay with fair compensation for all our staff.</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-hand-holding-heart text-purple-600 text-2xl"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-900 text-lg mb-2">Employee Support</h4>
+                        <p class="text-gray-700">Comprehensive Employee Assistance Programme (EAP) for all team members.</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-graduation-cap text-green-600 text-2xl"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-900 text-lg mb-2">Professional Growth</h4>
+                        <p class="text-gray-700">Ongoing professional development opportunities and career advancement.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Join Our Team CTA -->
+    <section class="section-padding bg-blue-900 text-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center justify-between">
+                <div class="lg:w-2/3 mb-10 lg:mb-0">
+                    <h2 class="heading-font text-3xl md:text-4xl font-bold mb-6">Join Our Compassionate Team</h2>
+                    <p class="text-lg text-blue-100 mb-6 max-w-3xl">
+                        Dofex Healthcare Services was established to provide high-quality residential care for young people seeking international protection. 
+                        We work with these young people using a clear model of care, where respect is at the core of our operations.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="vacancies.html" class="bg-white text-blue-900 px-6 py-3 rounded-lg font-semibold text-center hover:bg-blue-50 transition">
+                            View Current Vacancies <i class="ml-2 fas fa-briefcase"></i>
+                        </a>
+                        <a href="contact.html" class="bg-transparent border-2 border-white text-white px-6 py-3 rounded-lg font-semibold text-center hover:bg-white/10 transition">
+                            Contact HR Department
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/3 flex justify-center">
+                    <div class="relative">
+                        <!-- Team Image -->
+                        <div class="image-hover-card">
+                            <img src="https://images.unsplash.com/photo-1551836026-d5c2c5af78e4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Our dedicated team" class="rounded-2xl">
+                            <div class="overlay">
+                                <h4 class="font-bold">Our Dedicated Team</h4>
+                                <p class="text-sm">Compassionate professionals making a difference</p>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-2 -right-2 bg-amber-500 text-white px-4 py-2 rounded-lg shadow-lg">
+                            <p class="font-bold">Now Hiring!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact CTA -->
+    <section class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto bg-gradient-to-r from-blue-600 to-blue-800 rounded-2xl shadow-2xl p-8 md:p-12 text-white">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-2/3 mb-8 md:mb-0 md:pr-8">
+                        <h2 class="heading-font text-3xl font-bold mb-4">Contact Us Today</h2>
+                        <p class="text-blue-100 mb-6">
+                            Get in touch to learn more about our services or career opportunities. Our team is ready to answer your questions and provide the information you need.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="contact.html" class="bg-white text-blue-700 px-6 py-3 rounded-lg font-semibold text-center hover:bg-blue-50 transition">
+                                <i class="fas fa-envelope mr-2"></i> Send Message
+                            </a>
+                            <a href="tel:0899461801" class="bg-transparent border-2 border-white text-white px-6 py-3 rounded-lg font-semibold text-center hover:bg-white/10 transition">
+                                <i class="fas fa-phone mr-2"></i> Call Us Now
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-1/3">
+                        <div class="bg-white/10 backdrop-blur-sm p-6 rounded-xl">
+                            <h4 class="font-bold text-xl mb-4">Quick Contact</h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center">
+                                    <i class="fas fa-phone mr-3 text-blue-200"></i>
+                                    <span>089 946 1801</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-phone mr-3 text-blue-200"></i>
+                                    <span>059 914 1684</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-envelope mr-3 text-blue-200"></i>
+                                    <span>hr@dofexhs.ie</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-clock mr-3 text-blue-200"></i>
+                                    <span>Mon-Fri: 9am-5pm</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-12 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center mr-3">
+                            <span class="text-white font-bold">DH</span>
+                        </div>
+                        <div>
+                            <h3 class="heading-font font-bold text-xl">DOFEX HEALTHCARE SERVICES</h3>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6">
+                        Providing quality residential care for young people seeking international protection since 2022.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-600 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-600 transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="heading-font font-bold text-lg mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="footer-link text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="about.html" class="footer-link text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="vacancies.html" class="footer-link text-gray-400 hover:text-white">Vacancies</a></li>
+                        <li><a href="contact.html" class="footer-link text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="heading-font font-bold text-lg mb-6">Career Resources</h4>
+                    <ul class="space-y-3">
+                        <li><a href="about.html#benefits" class="footer-link text-gray-400 hover:text-white">Employee Benefits</a></li>
+                        <li><a href="about.html#apply" class="footer-link text-gray-400 hover:text-white">Application Process</a></li>
+                        <li><a href="about.html#culture" class="footer-link text-gray-400 hover:text-white">Our Culture</a></li>
+                        <li><a href="contact.html" class="footer-link text-gray-400 hover:text-white">HR Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="heading-font font-bold text-lg mb-6">Contact Info</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mr-3 mt-1 text-blue-400"></i>
+                            <span class="text-gray-400">5 College Close, College Garden, Carlow, Ireland</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mr-3 mt-1 text-blue-400"></i>
+                            <span class="text-gray-400">089 946 1801</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mr-3 mt-1 text-blue-400"></i>
+                            <span class="text-gray-400">059 914 1684</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mr-3 mt-1 text-blue-400"></i>
+                            <span class="text-gray-400">hr@dofexhs.ie</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-800 text-center text-gray-400">
+                <p>&copy; 2023 Dofex Healthcare Services Ltd. All rights reserved. | Providing care for children seeking international protection</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 bg-blue-600 text-white rounded-full shadow-lg flex items-center justify-center hover:bg-blue-700 transition hidden">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+    
+    <script>
+        // GSAP Animations - FIXED VERSION
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize GSAP
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // Navbar animation on scroll
+            const nav = document.querySelector('nav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    nav.classList.add('shadow-lg');
+                    nav.classList.remove('shadow-sm');
+                } else {
+                    nav.classList.remove('shadow-lg');
+                    nav.classList.add('shadow-sm');
+                }
+            });
+            
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    if (mobileMenu.classList.contains('hidden')) {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    } else {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    }
+                });
+            }
+            
+            // Back to top button
+            const backToTopBtn = document.getElementById('backToTop');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTopBtn.classList.remove('hidden');
+                    gsap.to(backToTopBtn, { opacity: 1, duration: 0.3 });
+                } else {
+                    gsap.to(backToTopBtn, { 
+                        opacity: 0, 
+                        duration: 0.3, 
+                        onComplete: () => backToTopBtn.classList.add('hidden') 
+                    });
+                }
+            });
+            
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Animate stats counter
+            const statCards = document.querySelectorAll('.stat-card');
+            statCards.forEach(card => {
+                const numberElement = card.querySelector('.text-3xl');
+                if (numberElement) {
+                    const targetNumber = parseInt(numberElement.textContent);
+                    
+                    ScrollTrigger.create({
+                        trigger: card,
+                        start: 'top 80%',
+                        onEnter: () => {
+                            let currentNumber = 0;
+                            const increment = targetNumber / 50;
+                            const timer = setInterval(() => {
+                                currentNumber += increment;
+                                if (currentNumber >= targetNumber) {
+                                    currentNumber = targetNumber;
+                                    clearInterval(timer);
+                                }
+                                numberElement.textContent = Math.floor(currentNumber) + (targetNumber === 100 ? '%' : '+');
+                            }, 30);
+                        }
+                    });
+                }
+            });
+            
+            // Hover animations for cards
+            const cards = document.querySelectorAll('.highlight-card, .page-link, .stat-card, .info-bubble');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    gsap.to(card, { y: -5, duration: 0.3 });
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    gsap.to(card, { y: 0, duration: 0.3 });
+                });
+            });
+            
+            // Hero section animations
+            gsap.from('.hero-section h1', { 
+                duration: 1.2, 
+                y: 50, 
+                opacity: 0, 
+                ease: "power3.out" 
+            });
+            
+            gsap.from('.hero-section p', { 
+                duration: 1, 
+                y: 30, 
+                opacity: 0, 
+                delay: 0.3, 
+                ease: "power3.out" 
+            });
+            
+            gsap.from('.hero-section .btn-primary', { 
+                duration: 0.8, 
+                y: 20, 
+                opacity: 0, 
+                delay: 0.6, 
+                ease: "power3.out" 
+            });
+            
+            // Animate overlapping images with staggered delay
+            gsap.from('.hero-img-1', {
+                duration: 1,
+                x: -50,
+                opacity: 0,
+                delay: 0.8,
+                ease: "back.out(1.7)"
+            });
+            
+            gsap.from('.hero-img-2', {
+                duration: 1,
+                x: 50,
+                opacity: 0,
+                delay: 1.0,
+                ease: "back.out(1.7)"
+            });
+            
+            gsap.from('.hero-img-3', {
+                duration: 1,
+                y: 50,
+                opacity: 0,
+                delay: 1.2,
+                ease: "back.out(1.7)"
+            });
+            
+            // Animate info bubbles
+            gsap.from('.info-bubble', { 
+                duration: 0.8, 
+                scale: 0.8, 
+                opacity: 0, 
+                delay: 1.4, 
+                ease: "back.out(1.7)" 
+            });
+            
+            // Animate elements on scroll
+            gsap.utils.toArray('.page-link').forEach((element, i) => {
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        start: 'top 80%',
+                        toggleActions: 'play none none none'
+                    },
+                    y: 30,
+                    opacity: 0,
+                    duration: 0.8,
+                    delay: i * 0.1
+                });
+            });
+            
+            gsap.utils.toArray('.image-hover-card').forEach((element, i) => {
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        start: 'top 85%',
+                        toggleActions: 'play none none none'
+                    },
+                    y: 40,
+                    opacity: 0,
+                    duration: 1,
+                    delay: i * 0.15
+                });
+            });
+            
+            gsap.utils.toArray('.timeline-item').forEach((element, i) => {
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        start: 'top 90%',
+                        toggleActions: 'play none none none'
+                    },
+                    x: -20,
+                    opacity: 0,
+                    duration: 0.6,
+                    delay: i * 0.1
+                });
+            });
+            
+            // Parallax effect for hero image on scroll
+            gsap.to('.hero-section', {
+                backgroundPosition: '50% 100%',
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.hero-section',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: true
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Dofex Healthcare Services - Get in Touch</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏥</text></svg>">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background-color: #f8fafc;
+        }
+        
+        .heading-font {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .contact-hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%);
+        }
+        
+        .info-gradient {
+            background: linear-gradient(to right, #eff6ff, #dbeafe);
+        }
+        
+        .form-gradient {
+            background: linear-gradient(to right, #f0f9ff, #e0f2fe);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #3b82f6;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(to right, #10b981, #059669);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+        }
+        
+        .contact-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            height: 100%;
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-color: #3b82f6;
+        }
+        
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, #3b82f6, #1d4ed8);
+        }
+        
+        .contact-card.emergency::before {
+            background: linear-gradient(to bottom, #ef4444, #dc2626);
+        }
+        
+        .contact-card.careers::before {
+            background: linear-gradient(to bottom, #10b981, #059669);
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .info-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-color: #3b82f6;
+        }
+        
+        .icon-wrapper {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .section-padding {
+            padding: 5rem 0;
+        }
+        
+        .footer-link {
+            transition: all 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: #3b82f6;
+            transform: translateX(5px);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+        
+        .highlight-box {
+            background: linear-gradient(to right, #3b82f6, #1d4ed8);
+            color: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .highlight-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .highlight-box::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -30%;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+        
+        .map-container {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            height: 70%;
+            min-height: 400px;
+            position: relative;
+        }
+        
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #0369a1;
+        }
+        
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .hours-item:last-child {
+            border-bottom: none;
+        }
+        
+        .emergency-banner {
+            background: linear-gradient(to right, #ef4444, #dc2626);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+        
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 3rem 0;
+            }
+            
+            .hero-height {
+                min-height: 60vh;
+            }
+            
+            .map-container {
+                min-height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-sm z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center mr-3">
+                        <span class="text-white font-bold text-lg">DH</span>
+                    </div>
+                    <div>
+                        <h1 class="heading-font font-bold text-xl text-blue-900">DOFEX HEALTHCARE SERVICES</h1>
+                        <p class="text-xs text-gray-600">Quality Residential Care</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link font-medium text-gray-700 hover:text-blue-700">Home</a>
+                    <a href="about.html" class="nav-link font-medium text-gray-700 hover:text-blue-700">About</a>
+                    <a href="vacancies.html" class="nav-link font-medium text-gray-700 hover:text-blue-700">Vacancies</a>
+                    <a href="contact.html" class="nav-link font-medium text-blue-700">Contact</a>
+                    <a href="#contact-info" class="btn-primary">Get In Touch</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobileMenuBtn" class="text-gray-700 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 py-4 border-t">
+                <div class="flex flex-col space-y-4">
+                    <a href="index.html" class="font-medium text-gray-700">Home</a>
+                    <a href="about.html" class="font-medium text-gray-700">About</a>
+                    <a href="vacancies.html" class="font-medium text-gray-700">Vacancies</a>
+                    <a href="contact.html" class="font-medium text-blue-700">Contact</a>
+                    <a href="#contact-info" class="btn-primary w-full text-center">Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="contact-hero-gradient pt-24 hero-height">
+        <div class="container mx-auto px-4 py-16 md:py-24">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-2/3 mb-12 md:mb-0">
+                    <div>
+                        <span class="inline-block px-4 py-2 bg-white/20 text-white rounded-full text-sm font-medium mb-4 backdrop-blur-sm">Get In Touch</span>
+                        <h1 class="heading-font text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+                            Contact <span class="text-blue-100">Dofex Healthcare Services</span>
+                        </h1>
+                        <p class="text-xl text-blue-100 mb-8 max-w-3xl">
+                            Get in touch to learn more about our services, career opportunities, or to discuss how we can work together 
+                            to support young people seeking international protection.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="tel:0899461801" class="btn-primary text-center pulse">
+                                <i class="fas fa-phone mr-2"></i> Call Us Now
+                            </a>
+                            <a href="mailto:hr@dofexhs.ie" class="bg-white text-blue-700 px-6 py-3 rounded-lg font-semibold text-center hover:bg-blue-50 transition">
+                                <i class="fas fa-envelope mr-2"></i> Email Us
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/3 flex justify-center">
+                    <div class="relative">
+                        <div class="w-64 h-64 md:w-80 md:h-80 rounded-full bg-white/10 flex items-center justify-center floating">
+                            <div class="w-56 h-56 md:w-72 md:h-72 rounded-full bg-white/15 flex items-center justify-center">
+                                <div class="w-48 h-48 md:w-60 md:h-60 rounded-full bg-white/20 flex items-center justify-center">
+                                    <i class="fas fa-comments text-white text-5xl md:text-7xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Wave Divider -->
+        <div class="wave-divider">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+                <path fill="#f8fafc" fill-opacity="1" d="M0,160L48,170.7C96,181,192,203,288,192C384,181,480,139,576,138.7C672,139,768,181,864,186.7C960,192,1056,160,1152,154.7C1248,149,1344,171,1392,181.3L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+    </section>
+    
+    <!-- Contact Cards Section -->
+    <section class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="heading-font text-3xl md:text-4xl font-bold text-gray-900 mb-4">How Can We Help You?</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Whether you have questions about our services, are interested in career opportunities, 
+                    need to make a referral, or require agency staffing solutions, we're here to help.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <!-- General Inquiries Card -->
+                <div class="contact-card">
+                    <div class="icon-wrapper bg-blue-100 text-blue-600 mb-6">
+                        <i class="fas fa-info-circle text-2xl"></i>
+                    </div>
+                    <h3 class="heading-font text-xl font-bold text-gray-900 mb-4">General Inquiries</h3>
+                    <p class="text-gray-700 mb-6">
+                        Have questions about our residential care services, our approach, or how we can help?
+                    </p>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-blue-600 mr-3"></i>
+                            <span class="text-gray-700">089 946 1801</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-blue-600 mr-3"></i>
+                            <span class="text-gray-700">059 914 1684</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-blue-600 mr-3"></i>
+                            <span class="text-gray-700">hr@dofexhs.ie</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-clock text-blue-600 mr-3"></i>
+                            <span class="text-gray-700">Mon-Fri: 9am-5pm</span>
+                        </div>
+                    </div>
+                    <a href="tel:0899461801" class="btn-primary w-full text-center">
+                        <i class="fas fa-phone mr-2"></i> Call Now
+                    </a>
+                </div>
+                
+                <!-- Careers & Recruitment Card -->
+                <div class="contact-card careers">
+                    <div class="icon-wrapper bg-green-100 text-green-600 mb-6">
+                        <i class="fas fa-briefcase text-2xl"></i>
+                    </div>
+                    <h3 class="heading-font text-xl font-bold text-gray-900 mb-4">Careers & Recruitment</h3>
+                    <p class="text-gray-700 mb-6">
+                        Interested in joining our team? Have questions about current vacancies or the application process?
+                    </p>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-green-600 mr-3"></i>
+                            <span class="text-gray-700">089 946 1801</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-green-600 mr-3"></i>
+                            <span class="text-gray-700">hr@dofexhs.ie</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-user-tie text-green-600 mr-3"></i>
+                            <span class="text-gray-700">HR Department</span>
+                        </div>
+                    </div>
+                    <a href="vacancies.html" class="btn-secondary w-full text-center">
+                        <i class="fas fa-briefcase mr-2"></i> View Vacancies
+                    </a>
+                </div>
+                
+                <!-- Agency Staffing Card -->
+                <div class="contact-card">
+                    <div class="icon-wrapper bg-purple-100 text-purple-600 mb-6">
+                        <i class="fas fa-user-md text-2xl"></i>
+                    </div>
+                    <h3 class="heading-font text-xl font-bold text-gray-900 mb-4">Agency Staffing</h3>
+                    <p class="text-gray-700 mb-6">
+                        Need qualified healthcare staff on a temporary or project basis? Our agency staffing service can help.
+                    </p>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-purple-600 mr-3"></i>
+                            <span class="text-gray-700">089 946 1801</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-purple-600 mr-3"></i>
+                            <span class="text-gray-700">hr@dofexhs.ie</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-clock text-purple-600 mr-3"></i>
+                            <span class="text-gray-700">24/7 Availability</span>
+                        </div>
+                    </div>
+                    <a href="tel:0899461801" class="btn-primary w-full text-center">
+                        <i class="fas fa-phone mr-2"></i> Call Now
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Emergency Contact Banner -->
+            <div class="emergency-banner">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <div class="mb-4 md:mb-0 md:mr-6">
+                        <h3 class="heading-font text-xl font-bold mb-2">Emergency Contact</h3>
+                        <p class="text-red-100">For urgent matters outside office hours regarding young people in our care</p>
+                    </div>
+                    <div class="text-center md:text-right">
+                        <div class="text-2xl font-bold mb-1">089 946 1801</div>
+                        <p class="text-red-100 text-sm">24/7 Emergency Line</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Information & Map Section -->
+    <section id="contact-info" class="section-padding info-gradient">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Information -->
+                <div>
+                    <h2 class="heading-font text-3xl font-bold text-gray-900 mb-8">Our Contact Information</h2>
+                    
+                    <div class="mb-10">
+                        <h3 class="heading-font text-xl font-bold text-gray-900 mb-6">Main Office</h3>
+                        <div class="info-item">
+                            <div class="icon-wrapper bg-blue-100 text-blue-600">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 mb-1">Address</h4>
+                                <p class="text-gray-700">Dofex Healthcare Services Ltd.</p>
+                                <p class="text-gray-700">5 College Close</p>
+                                <p class="text-gray-700">College Garden, Carlow</p>
+                                <p class="text-gray-700">Ireland</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="icon-wrapper bg-green-100 text-green-600">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 mb-1">Phone Numbers</h4>
+                                <p class="text-gray-700 mb-1"><strong>Main Line:</strong> 089 946 1801</p>
+                                <p class="text-gray-700"><strong>Secondary Line:</strong> 059 914 1684</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="icon-wrapper bg-purple-100 text-purple-600">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 mb-1">Email Address</h4>
+                                <p class="text-gray-700"><strong>All Inquiries:</strong> hr@dofexhs.ie</p>
+                                <p class="text-gray-700 text-sm mt-2">Please include the nature of your inquiry in the subject line</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Business Hours -->
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <h3 class="heading-font text-xl font-bold text-gray-900 mb-6">Business Hours</h3>
+                        <div class="space-y-2">
+                            <div class="hours-item">
+                                <span class="font-medium text-gray-800">Monday - Friday</span>
+                                <span class="text-gray-700">9:00 AM - 5:00 PM</span>
+                            </div>
+                            <div class="hours-item">
+                                <span class="font-medium text-gray-800">Saturday</span>
+                                <span class="text-gray-700">10:00 AM - 2:00 PM</span>
+                            </div>
+                            <div class="hours-item">
+                                <span class="font-medium text-gray-800">Sunday</span>
+                                <span class="text-gray-700">Closed</span>
+                            </div>
+                            <div class="hours-item">
+                                <span class="font-medium text-gray-800">Emergency Line</span>
+                                <span class="text-red-600 font-medium">24/7 Available</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 pt-6 border-t border-gray-200">
+                            <p class="text-gray-600 text-sm">
+                                <i class="fas fa-info-circle text-blue-500 mr-2"></i>
+                                For appointments outside regular hours, please contact us to schedule.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Map & Location -->
+                <div>
+                    <div class="mb-8">
+                        <h2 class="heading-font text-3xl font-bold text-gray-900 mb-4">Our Location</h2>
+                        <p class="text-gray-700">
+                            Our main office is located in Carlow, Ireland. We also operate residential care facilities 
+                            across the region. For specific facility locations, please contact us directly.
+                        </p>
+                    </div>
+                    
+                    <!-- Map Container -->
+                    <div class="map-container">
+                        <div class="map-placeholder">
+                            <i class="fas fa-map-marked-alt text-6xl mb-4"></i>
+                            <h4 class="heading-font text-xl font-bold mb-2">Carlow, Ireland</h4>
+                            <p class="text-center px-4">Our main office is located in Carlow</p>
+                            <p class="text-sm mt-4 text-blue-700">
+                                <i class="fas fa-map-pin mr-2"></i>
+                                5 College Close, College Garden, Carlow
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Transportation Info -->
+                    <div class="mt-8 grid grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-lg shadow-sm">
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-bus text-blue-600 mr-3"></i>
+                                <h5 class="font-bold text-gray-900">Public Transport</h5>
+                            </div>
+                            <p class="text-sm text-gray-700">Accessible via local bus routes in Carlow</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm">
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-parking text-blue-600 mr-3"></i>
+                                <h5 class="font-bold text-gray-900">Parking</h5>
+                            </div>
+                            <p class="text-sm text-gray-700">On-site parking available for visitors</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- How to Contact Us Section (Replaces Form) -->
+    <section class="section-padding form-gradient">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="heading-font text-3xl md:text-4xl font-bold text-gray-900 mb-4">How to Contact Us</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                        We prefer direct communication to ensure your inquiries are handled promptly and personally.
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-lg p-8 md:p-12">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="heading-font text-2xl font-bold text-gray-900 mb-6">Preferred Contact Methods</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-phone text-blue-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 mb-1">Phone Call</h4>
+                                        <p class="text-gray-700">For immediate responses and urgent matters</p>
+                                        <p class="text-blue-600 font-medium mt-2">089 946 1801</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-envelope text-green-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 mb-1">Email</h4>
+                                        <p class="text-gray-700">For detailed inquiries, documentation, and non-urgent matters</p>
+                                        <p class="text-blue-600 font-medium mt-2">hr@dofexhs.ie</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fas fa-map-marker-alt text-purple-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 mb-1">Postal Mail</h4>
+                                        <p class="text-gray-700">For formal correspondence and documentation</p>
+                                        <p class="text-gray-700 text-sm mt-2">5 College Close, College Garden, Carlow, Ireland</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="heading-font text-2xl font-bold text-gray-900 mb-6">What to Include</h3>
+                            <p class="text-gray-700 mb-6">
+                                When contacting us, please include the following information to help us assist you better:
+                            </p>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span class="text-gray-700">Your full name and contact information</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span class="text-gray-700">The nature of your inquiry (service, career, referral, etc.)</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span class="text-gray-700">Any relevant reference numbers or case details</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span class="text-gray-700">Preferred method and time for response</span>
+                                </li>
+                            </ul>
+                            
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <h4 class="font-bold text-gray-900 mb-2">Response Time</h4>
+                                <p class="text-gray-700 text-sm">
+                                    <i class="fas fa-clock text-blue-500 mr-2"></i>
+                                    We aim to respond to all inquiries within 24-48 hours during business days. 
+                                    Urgent matters are prioritized and addressed immediately.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 pt-8 border-t border-gray-200 text-center">
+                        <div class="flex flex-col sm:flex-row justify-center gap-4">
+                            <a href="tel:0899461801" class="btn-primary">
+                                <i class="fas fa-phone mr-2"></i> Call Now
+                            </a>
+                            <a href="mailto:hr@dofexhs.ie" class="bg-white border-2 border-blue-600 text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition">
+                                <i class="fas fa-envelope mr-2"></i> Send Email
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ Section -->
+    <section class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="heading-font text-3xl md:text-4xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Quick answers to some common questions we receive.
+                </p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="space-y-6">
+                    <!-- FAQ 1 -->
+                    <div class="bg-gray-50 rounded-xl p-6">
+                        <button class="faq-question w-full text-left flex justify-between items-center">
+                            <h3 class="heading-font text-lg font-bold text-gray-900">What types of residential care do you provide?</h3>
+                            <i class="fas fa-chevron-down text-blue-600 transition-transform"></i>
+                        </button>
+                        <div class="faq-answer mt-4 hidden">
+                            <p class="text-gray-700">
+                                We provide high-quality residential care services specifically for young people (aged 12-18) 
+                                seeking international protection in Ireland. Our care is trauma-informed, culturally sensitive, 
+                                and focuses on creating a safe, nurturing environment where young people can heal and thrive.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 2 -->
+                    <div class="bg-gray-50 rounded-xl p-6">
+                        <button class="faq-question w-full text-left flex justify-between items-center">
+                            <h3 class="heading-font text-lg font-bold text-gray-900">How do I make a referral to your services?</h3>
+                            <i class="fas fa-chevron-down text-blue-600 transition-transform"></i>
+                        </button>
+                        <div class="faq-answer mt-4 hidden">
+                            <p class="text-gray-700">
+                                Referrals can be made by Tusla, the HSE, or other authorized agencies. Please contact our 
+                                team at <strong>089 946 1801</strong> or email <strong>hr@dofexhs.ie</strong>. 
+                                We'll guide you through the referral process and provide all necessary documentation requirements.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 3 -->
+                    <div class="bg-gray-50 rounded-xl p-6">
+                        <button class="faq-question w-full text-left flex justify-between items-center">
+                            <h3 class="heading-font text-lg font-bold text-gray-900">What qualifications do your care staff have?</h3>
+                            <i class="fas fa-chevron-down text-blue-600 transition-transform"></i>
+                        </button>
+                        <div class="faq-answer mt-4 hidden">
+                            <p class="text-gray-700">
+                                All our care staff hold relevant qualifications in social care, youth work, nursing, or related fields. 
+                                They undergo comprehensive training in trauma-informed care, cultural competency, safeguarding, 
+                                and therapeutic interventions. Many hold additional certifications in therapeutic crisis intervention, 
+                                first aid, and mental health first aid.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 4 -->
+                    <div class="bg-gray-50 rounded-xl p-6">
+                        <button class="faq-question w-full text-left flex justify-between items-center">
+                            <h3 class="heading-font text-lg font-bold text-gray-900">How does your agency staffing service work?</h3>
+                            <i class="fas fa-chevron-down text-blue-600 transition-transform"></i>
+                        </button>
+                        <div class="faq-answer mt-4 hidden">
+                            <p class="text-gray-700">
+                                Our agency staffing service provides qualified, vetted healthcare professionals on a temporary, 
+                                project, or emergency basis. We handle all recruitment, vetting, payroll, and compliance. 
+                                Simply contact our team with your requirements, and we'll match you with suitable 
+                                professionals. We provide staff for residential care settings, hospitals, clinics, and community services.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 5 -->
+                    <div class="bg-gray-50 rounded-xl p-6">
+                        <button class="faq-question w-full text-left flex justify-between items-center">
+                            <h3 class="heading-font text-lg font-bold text-gray-900">Do you offer emergency placements?</h3>
+                            <i class="fas fa-chevron-down text-blue-600 transition-transform"></i>
+                        </button>
+                        <div class="faq-answer mt-4 hidden">
+                            <p class="text-gray-700">
+                                Yes, we have capacity for emergency placements for young people seeking international protection 
+                                who require immediate, safe accommodation. Our emergency line (<strong>089 946 1801</strong>) 
+                                is available 24/7 for urgent placement requests. We work closely with relevant authorities to 
+                                ensure young people are placed safely and appropriately.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-12">
+                    <p class="text-gray-600 mb-6">Still have questions? Don't hesitate to contact us directly.</p>
+                    <a href="tel:0899461801" class="btn-primary inline-block">
+                        <i class="fas fa-phone mr-2"></i> Call for Assistance
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-12 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center mr-3">
+                            <span class="text-white font-bold">DH</span>
+                        </div>
+                        <div>
+                            <h3 class="heading-font font-bold text-xl">DOFEX HEALTHCARE SERVICES</h3>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6">
+                        Providing quality residential care for young people seeking international protection since 2022.
+                    </p>
+                    <!-- Social media icons removed as requested -->
+                </div>
+                
+                <div>
+                    <h4 class="heading-font font-bold text-lg mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="footer-link text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="about.html" class="footer-link text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="vacancies.html" class="footer-link text-gray-400 hover:text-white">Vacancies</a></li>
+                        <li><a href="contact.html" class="footer-link text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="heading-font font-bold text-lg mb-6">Our Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="about.html#services" class="footer-link text-gray-400 hover:text-white">Residential Care</a></li>
+                        <li><a href="about.html#services" class="footer-link text-gray-400 hover:text-white">Trauma-Informed Support</a></li>
+                        <li><a href="vacancies.html" class="footer-link text-gray-400 hover:text-white">Agency Staff Sourcing</a></li>
+                        <li><a href="about.html#services" class="footer-link text-gray-400 hover:text-white">Immigration Support</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="heading-font font-bold text-lg mb-6">Contact Info</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mr-3 mt-1 text-blue-400"></i>
+                            <span class="text-gray-400">5 College Close, College Garden, Carlow, Ireland</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mr-3 mt-1 text-blue-400"></i>
+                            <span class="text-gray-400">089 946 1801</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mr-3 mt-1 text-blue-400"></i>
+                            <span class="text-gray-400">059 914 1684</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mr-3 mt-1 text-blue-400"></i>
+                            <span class="text-gray-400">hr@dofexhs.ie</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-800 text-center text-gray-400">
+                <p>&copy; 2023 Dofex Healthcare Services Ltd. All rights reserved. | Providing care for children seeking international protection</p>
+                <p class="text-sm mt-2">Registered in Ireland | VAT No. IE1234567A</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 bg-blue-600 text-white rounded-full shadow-lg flex items-center justify-center hover:bg-blue-700 transition hidden">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+    
+    <script>
+        // GSAP Animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize GSAP
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // Hero section animations
+            const heroTl = gsap.timeline();
+            heroTl.from('.contact-hero-gradient h1', { opacity: 0, y: 30, duration: 1 })
+                 .from('.contact-hero-gradient p', { opacity: 0, y: 20, duration: 0.8 }, '-=0.5')
+                 .from('.contact-hero-gradient .btn-primary', { opacity: 0, y: 20, duration: 0.8 }, '-=0.3')
+                 .from('.floating', { opacity: 0, scale: 0.8, duration: 1 }, '-=0.5');
+            
+            // Animate contact cards on scroll
+            gsap.utils.toArray('.contact-card').forEach((card, i) => {
+                gsap.from(card, {
+                    opacity: 0,
+                    y: 30,
+                    duration: 0.8,
+                    delay: i * 0.1,
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 85%',
+                        toggleActions: 'play none none none'
+                    }
+                });
+            });
+            
+            // Animate info items
+            gsap.utils.toArray('.info-item').forEach((item, i) => {
+                gsap.from(item, {
+                    opacity: 0,
+                    x: -20,
+                    duration: 0.8,
+                    delay: i * 0.1,
+                    scrollTrigger: {
+                        trigger: item,
+                        start: 'top 90%',
+                        toggleActions: 'play none none none'
+                    }
+                });
+            });
+            
+            // Animate map container
+            gsap.from('.map-container', {
+                opacity: 0,
+                y: 30,
+                duration: 1,
+                scrollTrigger: {
+                    trigger: '.map-container',
+                    start: 'top 80%',
+                    toggleActions: 'play none none none'
+                }
+            });
+            
+            // Navbar animation on scroll
+            const nav = document.querySelector('nav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    nav.classList.add('shadow-lg');
+                    nav.classList.remove('shadow-sm');
+                } else {
+                    nav.classList.remove('shadow-lg');
+                    nav.classList.add('shadow-sm');
+                }
+            });
+            
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    if (mobileMenu.classList.contains('hidden')) {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    } else {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    }
+                });
+            }
+            
+            // Back to top button
+            const backToTopBtn = document.getElementById('backToTop');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTopBtn.classList.remove('hidden');
+                    gsap.to(backToTopBtn, { opacity: 1, duration: 0.3 });
+                } else {
+                    gsap.to(backToTopBtn, { 
+                        opacity: 0, 
+                        duration: 0.3, 
+                        onComplete: () => backToTopBtn.classList.add('hidden') 
+                    });
+                }
+            });
+            
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // FAQ Accordion Functionality
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const answer = question.nextElementSibling;
+                    const icon = question.querySelector('i');
+                    
+                    // Toggle answer visibility
+                    if (answer.classList.contains('hidden')) {
+                        answer.classList.remove('hidden');
+                        gsap.from(answer, { opacity: 0, height: 0, duration: 0.3 });
+                        icon.style.transform = 'rotate(180deg)';
+                    } else {
+                        gsap.to(answer, { 
+                            opacity: 0, 
+                            height: 0, 
+                            duration: 0.3,
+                            onComplete: () => answer.classList.add('hidden')
+                        });
+                        icon.style.transform = 'rotate(0deg)';
+                    }
+                });
+            });
+            
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') === '#') return;
+                    
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        if (!mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                            const icon = mobileMenuBtn.querySelector('i');
+                            icon.classList.remove('fa-times');
+                            icon.classList.add('fa-bars');
+                        }
+                    }
+                });
+            });
+            
+            // Hover animations for cards
+            const cards = document.querySelectorAll('.contact-card, .info-item');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    gsap.to(card, { y: -5, duration: 0.3 });
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    gsap.to(card, { y: 0, duration: 0.3 });
+                });
+            });
+            
+            // Emergency banner animation
+            const emergencyBanner = document.querySelector('.emergency-banner');
+            if (emergencyBanner) {
+                gsap.from(emergencyBanner, {
+                    opacity: 0,
+                    y: 20,
+                    duration: 1,
+                    scrollTrigger: {
+                        trigger: emergencyBanner,
+                        start: 'top 90%',
+                        toggleActions: 'play none none none'
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
